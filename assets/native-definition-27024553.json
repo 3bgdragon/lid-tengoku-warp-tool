@@ -1,0 +1,15 @@
+{
+  "baseSha1": "EBA1AD92875FC72DD2E5176B4CB8D34300999DE5",
+  "patchedSha1": "A64E6FBA93828D1902FF91201601BFF5AA446CFF",
+  "baseSize": 45076480,
+  "patchedSize": 45080576,
+  "enablePatch": "27024553-native-enable.lidbin",
+  "disablePatch": "27024553-native-disable.lidbin",
+  "sectionRva": 268824576,
+  "flagRva": 268824576,
+  "floorRva": 268825600,
+  "pendingRva": 268827648,
+  "flagSize": 353,
+  "floorSize": 515,
+  "profile": "native-sites-27024553.json"
+}

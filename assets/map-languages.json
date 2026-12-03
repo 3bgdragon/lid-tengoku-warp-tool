@@ -86,5 +86,17 @@
         "bytes": "982407004d030000"
       }
     ]
+  },
+  {
+    "koreanSha1": "475273D8098FFA3D639F416A7479D3ED2C928AD3",
+    "englishSha1": "896FE8F58E2843C8360EC481B666E0E123E951AE",
+    "koreanSize": 468979,
+    "englishSize": 469789,
+    "restore": [
+      {
+        "offset": 157,
+        "bytes": "a62407004d030000"
+      }
+    ]
   }
 ]

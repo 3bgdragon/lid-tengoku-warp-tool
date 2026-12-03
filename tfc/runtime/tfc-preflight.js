@@ -25,7 +25,7 @@ function prepare(game,mod,source=path.resolve(__dirname,'..'),outputRoot=path.jo
   const rows=owned.objects(data,mod,file).rows;let patch=fs.readFileSync(path.join(cooked,name));
   if(!owned.catalog.patches.some(p=>p.mod===mod&&p.sha256===sha(patch)))throw Error('Unreviewed/damaged TFC patch template');
   const currentPackage=fs.readFileSync(path.join(game,'BrgGame/CookedPCConsole/BrgGame.upk'));
-  const templateBuild=currentPackage.readUInt32LE(0x21)===173769?'26639365':currentPackage.readUInt32LE(0x21)===173715?'25923506':null;
+  const templateBuild=currentPackage.readUInt32LE(0x21)===173716?'27024553':currentPackage.readUInt32LE(0x21)===173769?'26639365':currentPackage.readUInt32LE(0x21)===173715?'25923506':null;
   if(templateBuild){
    if(file==='Heaven_A01_ST_COL.upk'){
     // The reviewed map patch carries the object table. Refuse unrelated map

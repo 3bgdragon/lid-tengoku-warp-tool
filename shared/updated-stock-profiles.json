@@ -1,5 +1,34 @@
 [
   {
+    "build": 27024553,
+    "stock": [
+      [
+        "Binaries/Win64/BrgGame-Steam.exe",
+        "762e91f8f16e2f36f2c47631923650e853c44a881e380163dfd83213c19f901d"
+      ],
+      [
+        "BrgGame/CookedPCConsole/BrgGame.upk",
+        "a76f88f7f366f60f8c8f531e0b632c42a9d6a04dc3b7bb565f7b84372ad97fcc"
+      ],
+      [
+        "BrgGame/CookedPCConsole/AS_CH_Main_Male_Common_SF.upk",
+        "87dbd5c9ede32236b3d4e7eb46e1f3ff2e6bb830b6227638bc75d16627b1bbb9"
+      ],
+      [
+        "BrgGame/CookedPCConsole/Heaven_A01_ST_COL.upk",
+        "fdfeb8a9bef610575337a1d52151d6003465175b4dea8f83f39a8be670f8965e"
+      ],
+      [
+        "BrgGame/CookedPCConsole/BrgStart_PL.upk",
+        "8ee85d1e8d1f7092f9c268a623108f8b00ef20602f14463a1c687ade5186bd95"
+      ],
+      [
+        "BrgGame/Content/masters.db",
+        "46864f8cffa1e7e5bc85f4a88083d31374c8ecdb056aec723f8799b5386fa268"
+      ]
+    ]
+  },
+  {
     "build": 26639365,
     "stock": [
       [
