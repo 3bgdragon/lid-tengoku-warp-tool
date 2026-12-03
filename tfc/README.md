@@ -1,5 +1,7 @@
 # Tengoku Start-Floor Selector — TFC edition
 
+Steam build 27024553 release. See the [build 27024553 validation notes](BUILD-27024553-VALIDATION.md) for the installation path. [Windows ZIP](https://github.com/3bgdragon/lid-tengoku-warp-tool/releases/tag/tfc-v1.2.5)
+
 > TFC candidate 1.2.4-rc.1 — LET IT DIE 5.0.6.0 / Steam build 26639365. See [current validation and limits](BUILD-26639365-VALIDATION.md). Preserves the new vanilla Deathroid menu. Do not mix active standalone/TFC receipts. / 새 빌드 대응 후보이며 실게임 검증은 별도입니다. 일반판과 혼용하지 마세요.
 
 ## Steam build 25923506 / TFC 1.2.3-rc.1

@@ -1,5 +1,7 @@
 # LET IT DIE Standard Tengoku Start-Floor Selector
 
+Steam build 27024553 release. See the [build 27024553 validation notes](BUILD-27024553-VALIDATION.md) for the installation path. [Windows ZIP](https://github.com/3bgdragon/lid-tengoku-warp-tool/releases/tag/v1.5.7)
+
 > Candidate 1.5.6-rc.1: LET IT DIE 5.0.6.0 / Steam build 26639365 support. New Deathroid disassembly behavior is preserved. [Validation and limitations](BUILD-26639365-VALIDATION.md). Live gameplay is not yet verified. Standalone and TFC editions remain separate.
 
 ## Steam build 25923506 compatibility update (2026-10-23)

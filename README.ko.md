@@ -1,5 +1,7 @@
 # LET IT DIE 일반 텐고쿠 시작층 선택 도구
 
+Steam 빌드 27024553 대응 릴리스입니다. 파일 검증과 적용 방법은 [빌드 27024553 문서](BUILD-27024553-VALIDATION.md)를 확인하세요. [Windows ZIP](https://github.com/3bgdragon/lid-tengoku-warp-tool/releases/tag/v1.5.7)
+
 > 대응 후보 1.5.6-rc.1: LET IT DIE 5.0.6.0 / Steam 빌드 26639365. 순정 데스로이드 분해 처리를 보존합니다. [검증 범위·주의 사항](BUILD-26639365-VALIDATION.md). 새 빌드 실게임 동작은 별도 확인이 필요하며 일반판·TFC판은 구분해서 사용하세요.
 
 ## Steam 빌드 25923506 대응 수정 (2026-10-23)
