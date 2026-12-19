@@ -5,35 +5,35 @@ const {reader}=require('./scoped-package');
 const {pack,words}=require('./kernel/src/package-codec');
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const catalog=require('./owned-functions.json');
-const groups=new Map();
-// The new package has separately audited name/object references and indices.
-const currentCatalog=require('./owned-functions-25923506.json'),currentGroups=new Map();
-// 5.0.6 keeps its new vanilla Deathroid instructions; never reuse old ON bodies.
-const latestCatalog=require('./owned-functions-26639365.json'),latestGroups=new Map();
-const decemberCatalog=require('./owned-functions-27024553.json'),decemberGroups=new Map();
-for(const row of decemberCatalog.objects){
- const p={...row,off:Buffer.from(row.off,'base64'),on:Buffer.from(row.on,'base64')};
- if(sha(p.off)!==row.offHash||sha(p.on)!==row.onHash)throw Error('Latest owned function evidence damaged');
- const key=p.mod+'/'+p.file+'/'+p.index;if(!decemberGroups.has(key))decemberGroups.set(key,[]);decemberGroups.get(key).push(p);
+// Use one layout for both lookup and preset selection. The header selects a
+// candidate only. Per-object metadata and instruction checks still apply.
+function indexCatalog(data){
+ const groups=new Map();
+ for(const row of data.objects){
+  const p={...row,off:Buffer.from(row.off,'base64'),on:Buffer.from(row.on,'base64')};
+  if(sha(p.off)!==row.offHash||sha(p.on)!==row.onHash)throw Error('Owned function evidence damaged');
+  const key=p.mod+'/'+p.file+'/'+p.index;
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(p);
+ }
+ return {data,groups};
 }
-for(const row of latestCatalog.objects){
- const p={...row,off:Buffer.from(row.off,'base64'),on:Buffer.from(row.on,'base64')};
- if(sha(p.off)!==row.offHash||sha(p.on)!==row.onHash)throw Error('Latest owned function evidence damaged');
- const key=p.mod+'/'+p.file+'/'+p.index;if(!latestGroups.has(key))latestGroups.set(key,[]);latestGroups.get(key).push(p);
+const legacy=indexCatalog(catalog);
+const brgLayouts=new Map([
+ [173715,require('./owned-functions-25923506.json')],
+ [173769,require('./owned-functions-26639365.json')],
+ [173716,require('./owned-functions-27024553.json')],
+ [173723,require('./owned-functions-27277371.json')],
+].map(([count,data])=>{
+ if(data.exportCount!==count)throw Error('Unexpected owned function export count');
+ return [count,indexCatalog(data)];
+}));
+function layout(source,file){
+ return file==='BrgGame.upk'?(brgLayouts.get(source.readUInt32LE(0x21))||legacy):legacy;
 }
-for(const row of currentCatalog.objects){
- const p={...row,off:Buffer.from(row.off,'base64'),on:Buffer.from(row.on,'base64')};
- if(sha(p.off)!==row.offHash||sha(p.on)!==row.onHash)throw Error('Current owned function evidence damaged');
- const key=p.mod+'/'+p.file+'/'+p.index;if(!currentGroups.has(key))currentGroups.set(key,[]);currentGroups.get(key).push(p);
-}
+const allPresets=[catalog,...Array.from(brgLayouts.values(),v=>v.data)].flatMap(data=>data.objects);
 const foreignOffContexts=new WeakMap();
-for(const row of catalog.objects){
- const p={...row,off:Buffer.from(row.off,'base64'),on:Buffer.from(row.on,'base64')};
- if(sha(p.off)!==row.offHash||sha(p.on)!==row.onHash)throw Error('Owned function evidence damaged');
- const key=p.mod+'/'+p.file+'/'+p.index;
- if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p);
-}
-function group(mod,file,index){return groups.get(mod+'/'+file+'/'+index);}
+function group(mod,file,index){return legacy.groups.get(mod+'/'+file+'/'+index);}
 function owns(variants,preset){
  if(preset==='off')return false;
  const p=variants.find(p=>p.preset===preset);if(p)return !p.on.equals(p.off);
@@ -41,7 +41,7 @@ function owns(variants,preset){
  // A reviewed UI preset may deliberately omit a function that it does not own.
  // Missing per-function ownership is not an unknown global preset.
  if(v.mod==='vending'&&v.file==='BrgGame.upk'&&/^(?:decals|all|ammo)-(ko|en)$/.test(preset)&&
-    [...catalog.objects,...currentCatalog.objects,...latestCatalog.objects,...decemberCatalog.objects].some(p=>p.mod===v.mod&&p.file===v.file&&p.preset===preset))return false;
+    allPresets.some(p=>p.mod===v.mod&&p.file===v.file&&p.preset===preset))return false;
  throw Error('Unknown scoped ownership preset: '+preset);
 }
 function context(variants){
@@ -54,12 +54,19 @@ function context(variants){
  }
  return {edits,windows};
 }
+// Build 27277371 reuses the original Tick index for StartSkillExchange.
+// The old Tick-specific merger applies only to its reviewed stock body.
+function isLegacyTick(variants){
+ const v=variants[0];
+ return v.mod==='vending'&&v.file==='BrgGame.upk'&&v.index===91836&&
+  v.offHash===group('vending','BrgGame.upk',91836)[0].offHash;
+}
 function foreignOffCompatible(bytes,variants){
  // Only the reviewed, uninstalled SkillExchange.Tick layout is eligible.
  // Other tools may alter independent same-size UI literals. We never compile
  // those edits into our length-changing vending bridge or call them vanilla.
- const v=variants[0],stock=v.off;
- if(v.mod!=='vending'||v.file!=='BrgGame.upk'||v.index!==91836||bytes.length!==stock.length)return false;
+ const stock=variants[0].off;
+ if(!isLegacyTick(variants)||bytes.length!==stock.length)return false;
  let windows=foreignOffContexts.get(variants);
  if(!windows){
   const plan=require('./foreign-vending-off.json');
@@ -99,7 +106,7 @@ function merge(bytes,variants,preset){
  const out=Buffer.from(bytes);for(const i of c.edits)out[i]=target[i];return out;
 }
 function objects(source,mod,file){
- const selected=file==='BrgGame.upk'&&source.readUInt32LE(0x21)===173716?decemberGroups:file==='BrgGame.upk'&&source.readUInt32LE(0x21)===173769?latestGroups:file==='BrgGame.upk'&&source.readUInt32LE(0x21)===173715?currentGroups:groups;
+ const selected=layout(source,file).groups;
  const wanted=new Map([...selected.values()].filter(v=>v[0].mod===mod&&v[0].file===file).map(v=>[v[0].index,v]));
  if(!wanted.size)throw Error('No reviewed ownership plan: '+mod+'/'+file);
  const r=reader(source),count=source.readUInt32LE(0x21),rows=[];let at=source.readUInt32LE(0x25);
@@ -127,7 +134,7 @@ function inspect(source,mod,file){
  throw Error(`Conflicting/partial ${mod} package: ${file} / 모드 함수 충돌·부분 적용`);
 }
 function set(source,mod,file,preset){
- const known=file==='BrgGame.upk'&&source.readUInt32LE(0x21)===173716?decemberCatalog:file==='BrgGame.upk'&&source.readUInt32LE(0x21)===173769?latestCatalog:file==='BrgGame.upk'&&source.readUInt32LE(0x21)===173715?currentCatalog:catalog;
+ const known=layout(source,file).data;
  if(!['off',...new Set(known.objects.filter(p=>p.mod===mod&&p.file===file).map(p=>p.preset))].includes(preset))throw Error('Unknown owned preset');
  const {r,rows}=objects(source,mod,file),replacements=rows.map(o=>({...o,next:merge(o.bytes,o.variants,preset)}));
  if(replacements.every(o=>o.bytes.equals(o.next)))return source;
@@ -173,4 +180,4 @@ function verifyOthers(before,after,mod,file){
  }
  return true;
 }
-module.exports={inspect,set,objects,merge,recognize,group,verifyTransition,verifyOthers,owns,sha,catalog};
+module.exports={inspect,set,objects,merge,recognize,group,isLegacyTick,verifyTransition,verifyOthers,owns,sha,catalog};

@@ -1,6 +1,12 @@
 # Tengoku Start-Floor Selector — TFC edition
 
-Steam build 27024553 release. See the [build 27024553 validation notes](BUILD-27024553-VALIDATION.md) for the installation path. [Windows ZIP](https://github.com/3bgdragon/lid-tengoku-warp-tool/releases/tag/tfc-v1.2.5)
+[Tengoku Start-Floor Selector 1.2.6 TFC Windows ZIP](https://github.com/3bgdragon/lid-tengoku-warp-tool/releases/download/tfc-v1.2.6/lid-tengoku-warp-tool-tfc-v1.2.6-windows.zip)
+
+**Steam build 27277371 · TFC 1.2.6**
+
+Use option 5 in `run-tfc.bat` to prepare a fresh folder. Install that folder in TFC Installer 2.5.6.0, then use option 1 in the prepared folder. Prepare each mod just before installing it. [Validation and update instructions](BUILD-27277371-VALIDATION.md)
+
+> [Previous build 27024553](BUILD-27024553-VALIDATION.md)
 
 > TFC candidate 1.2.4-rc.1 — LET IT DIE 5.0.6.0 / Steam build 26639365. See [current validation and limits](BUILD-26639365-VALIDATION.md). Preserves the new vanilla Deathroid menu. Do not mix active standalone/TFC receipts. / 새 빌드 대응 후보이며 실게임 검증은 별도입니다. 일반판과 혼용하지 마세요.
 
@@ -24,13 +30,13 @@ No gameplay settings or DB recipes were changed by this fix.
 
 [한국어 사용법](START-HERE.ko.md)
 
-**TFC-only prerelease: tfc-v1.2.2-rc.1.** Download the attached `*-tfc-v1.2.2-rc.1.zip`, not the Source code ZIP. This distribution includes its own launcher/runtime and no standalone launcher.
+**TFC edition 1.2.6**. Use the extracted `tfc` folder.
 
-Requires Node.js **22.13+** and TFC Installer **2.5.6.0**. Reviewed Steam build **25386710**.
+Requires Node.js **22.13+** and TFC Installer **2.5.6.0**. Reviewed Steam build **27277371**.
 
 Select floor 51 / 101 / 201 / 301 at standard Tengoku entry. The map/table component requires TFC Installer; Nico alone cannot apply that component.
 
-Compatibility candidate, 2026-10-04; reviewed Steam build 25386710. Actual Nico DB Mod Manager 0.10.1 and TFC Installer 2.5.6.0 engines were tested separately from S3er0i9ng Mod Manager 1.3.20. File-copy tests passed; this update has NOT been retested through the GUI or in live gameplay. Unknown/conflicting layouts remain blocked. External managers can still overwrite files from cached originals; detected preset loss requires selected-feature reinstallation, not an old whole-file restore.
+Earlier manager checks covered build 25386710. Recheck compatibility before combining external patches.
 
 ## Install
 

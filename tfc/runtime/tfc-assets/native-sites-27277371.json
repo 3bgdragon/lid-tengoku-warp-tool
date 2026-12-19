@@ -1,0 +1,192 @@
+{
+  "build": 27277371,
+  "definitionBaseSha1": "4BC275DC5A3B8B67703190803B02E9B538434D6B",
+  "stock": {
+    "pe": 360,
+    "machine": 34404,
+    "optional": 240,
+    "magic": 523,
+    "entry": 25759368,
+    "sectionAlignment": 4096,
+    "fileAlignment": 512,
+    "imageSize": 268537856,
+    "headerSize": 1024,
+    "sections": [
+      {
+        "name": ".text\u0000\u0000\u0000",
+        "virtualSize": 28615292,
+        "rva": 4096,
+        "rawSize": 28615680,
+        "raw": 1024,
+        "flags": 1610612768
+      },
+      {
+        "name": ".rdata\u0000\u0000",
+        "virtualSize": 12382576,
+        "rva": 28622848,
+        "rawSize": 12382720,
+        "raw": 28616704,
+        "flags": 1073741888
+      },
+      {
+        "name": ".data\u0000\u0000\u0000",
+        "virtualSize": 224389048,
+        "rva": 41009152,
+        "rawSize": 726016,
+        "raw": 40999424,
+        "flags": 3221225536
+      },
+      {
+        "name": ".pdata\u0000\u0000",
+        "virtualSize": 1199508,
+        "rva": 265400320,
+        "rawSize": 1199616,
+        "raw": 41725440,
+        "flags": 1073741888
+      },
+      {
+        "name": "_RDATA\u0000\u0000",
+        "virtualSize": 3568,
+        "rva": 266600448,
+        "rawSize": 3584,
+        "raw": 42925056,
+        "flags": 1073741888
+      },
+      {
+        "name": ".rsrc\u0000\u0000\u0000",
+        "virtualSize": 450760,
+        "rva": 266604544,
+        "rawSize": 451072,
+        "raw": 42928640,
+        "flags": 1073741888
+      },
+      {
+        "name": ".reloc\u0000\u0000",
+        "virtualSize": 1478496,
+        "rva": 267059200,
+        "rawSize": 1478656,
+        "raw": 43379712,
+        "flags": 1107296320
+      }
+    ]
+  },
+  "patched": {
+    "pe": 360,
+    "machine": 34404,
+    "optional": 240,
+    "magic": 523,
+    "entry": 25759368,
+    "sectionAlignment": 4096,
+    "fileAlignment": 512,
+    "imageSize": 268541952,
+    "headerSize": 1024,
+    "sections": [
+      {
+        "name": ".text\u0000\u0000\u0000",
+        "virtualSize": 28615292,
+        "rva": 4096,
+        "rawSize": 28615680,
+        "raw": 1024,
+        "flags": 1610612768
+      },
+      {
+        "name": ".rdata\u0000\u0000",
+        "virtualSize": 12382576,
+        "rva": 28622848,
+        "rawSize": 12382720,
+        "raw": 28616704,
+        "flags": 1073741888
+      },
+      {
+        "name": ".data\u0000\u0000\u0000",
+        "virtualSize": 224389048,
+        "rva": 41009152,
+        "rawSize": 726016,
+        "raw": 40999424,
+        "flags": 3221225536
+      },
+      {
+        "name": ".pdata\u0000\u0000",
+        "virtualSize": 1199508,
+        "rva": 265400320,
+        "rawSize": 1199616,
+        "raw": 41725440,
+        "flags": 1073741888
+      },
+      {
+        "name": "_RDATA\u0000\u0000",
+        "virtualSize": 3568,
+        "rva": 266600448,
+        "rawSize": 3584,
+        "raw": 42925056,
+        "flags": 1073741888
+      },
+      {
+        "name": ".rsrc\u0000\u0000\u0000",
+        "virtualSize": 450760,
+        "rva": 266604544,
+        "rawSize": 451072,
+        "raw": 42928640,
+        "flags": 1073741888
+      },
+      {
+        "name": ".reloc\u0000\u0000",
+        "virtualSize": 1478496,
+        "rva": 267059200,
+        "rawSize": 1478656,
+        "raw": 43379712,
+        "flags": 1107296320
+      },
+      {
+        "name": ".lidtw\u0000\u0000",
+        "virtualSize": 4096,
+        "rva": 268537856,
+        "rawSize": 4096,
+        "raw": 44858368,
+        "flags": 3758096480
+      }
+    ]
+  },
+  "expected": [
+    {
+      "rva": 17852790,
+      "size": 32,
+      "hex": "e875362200e840eff5fe9048897c2430488b4c24284885c97405e84b9efdfeb0"
+    },
+    {
+      "rva": 18530720,
+      "size": 496,
+      "hex": "8b45af448bf685c00f8eb40000004c8d2d8bf4f3006666660f1f8400000000004963f84803fe4869ffbc0000004803f948897c243848897db774744885f6780e443bf07c294885f6750485c074204c8d0d5f7e9c0041b881020000488d1586dc9e00488d0dafdc9e00e852c6f9fe488bde4869dbbc00000048035da77406488d5308eb0233d2488d4f08e811a0f8ff4c892f0fb683b80000008887b80000004c893f448b442430488b4c24288b45af41ffc648ffc6443bf00f8c62ffffff4c8b6d9f4403c0448944243033f6488d4da7e8ebb0f8ff90488d4d8fe831c318ff41ffc4e9fdfdffff488975cf48c745d700000000488975ef48c745f70000000048c745ff000000004889750b8975138bde4c8b7dbf448b6c24200f1f800000000085db0f88b00000003b5c24300f8da60000004863c34869c0bc00000048034424288b70088b484883784001755349637f088d4f0141894f08418b570c3bca7e3041b804000000e8950deffe4189470c498b0f4885c9750485c074158d14850000000041b808000000e8b34df3fe498907498b0f488d14b94885d2742a8932eb26894c242089742438488d442420488945834533c94c8d442438488d559f488d4dcfe8baadfcff4585ed780645396f087d07ffc3e948ffffff488d45cf488944243833f6897513488b4d0b4885c97409e8"
+    },
+    {
+      "rva": 20094960,
+      "size": 64,
+      "hex": "48895c2408574883ec20488b3dc3a84801e85a44f5ffe8a511f9ff0fb6c80fb6d8e87a04ffff84db7417488bd733c9e8ace0ffffb001488b5c24304883c4205f"
+    },
+    {
+      "rva": 18530304,
+      "size": 64,
+      "hex": "488bc4554154415541564157488d68a14881ecf000000048c745c7feffffff488958104889701848897820488b05ae0862014833c44889452744894424204889"
+    },
+    {
+      "rva": 20127184,
+      "size": 64,
+      "hex": "40574883ec4048c7442420feffffff48895c245048896c24584889742460488bfa488bf133ed896a08396a0c7419896a0c488b0a4885c9740e33d2448d4508e8"
+    },
+    {
+      "rva": 114080,
+      "size": 32,
+      "hex": "48895c2418564883ec2066833a00488bf2488bd90f84bb00000048896c243048"
+    },
+    {
+      "rva": 113872,
+      "size": 32,
+      "hex": "48895c2418564883ec208b4208488bf2488bd985c00f84a700000048896c2430"
+    },
+    {
+      "rva": 919520,
+      "size": 32,
+      "hex": "40534883ec20488bd9488b0df01570024885c9750ce8261ab000488b0ddf1570"
+    }
+  ]
+}

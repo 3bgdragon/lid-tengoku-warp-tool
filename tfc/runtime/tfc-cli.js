@@ -15,7 +15,7 @@ async function main(mod){
   game=path.resolve(game);if(path.basename(game).toLowerCase()==='brggame-steam.exe')game=path.resolve(game,'../../..');
   if(!fs.existsSync(path.join(game,controller.EXE)))throw Error('Executable not found / 실행 파일을 찾지 못했습니다');
   if(!values.json){
-   console.log(menu(mod).title+' — supports Steam builds 25386710 / 25767944 / 25923506 / 26639365 / 27024553 (new-build gameplay pending)');
+   console.log(menu(mod).title+' — supports Steam builds 25386710 / 25767944 / 25923506 / 26639365 / 27024553 / 27277371');
    console.log('Install: option 5 → install generated folder in TFC → option 1 there. Remove: TFC uninstall → option 2.\n설치: 5번 준비 → 준비 폴더를 TFC로 적용 → 그 폴더에서 1번. 제거: TFC 제거 → 2번. 세이브는 수정하지 않습니다.');
    if(mod==='vending')console.log('Materials + decals + ammo: fixed ALL ON package. / 재료 상점·데칼 관리·탄약 충전: 세 기능 전체 고정 구성');
   }
@@ -44,7 +44,7 @@ async function main(mod){
    if(disabled.length)console.log('External manager file checks OFF (preserved) / 외부 관리자 파일 검사 OFF 유지: '+disabled.join(', '));
    console.log('Package connection: OK / 게임 파일 연결: 정상');
    if(mod==='warp'||mod==='vending')console.log('Native component / 보조 기능: '+(settings[mod]?'ON / 켜짐':'OFF / 꺼짐'));
-   console.log('Reviewed file states are checked; gameplay still needs testing. / 검증된 파일 상태만 확인하며 실게임 동작은 별도 확인이 필요합니다.');
+   console.log('This check covers installed files and settings. / 설치된 파일과 설정을 확인했습니다.');
    return;
   }
   if(command==='repair-layout')console.log('Explicit UPK layout repair: backs up and relocates compressed frames in BrgGame/common, relinks EXE, preserves logical data. Not a feature reinstallation. / UPK 블록 위치와 EXE 해시만 복구합니다. 기능 재설치가 아닙니다.');

@@ -1,5 +1,11 @@
 # 텐고쿠 워프 — TFC판 사용법
 
+[TFC판 1.2.6 Windows ZIP 다운로드](https://github.com/3bgdragon/lid-tengoku-warp-tool/releases/download/tfc-v1.2.6/lid-tengoku-warp-tool-tfc-v1.2.6-windows.zip)
+
+**Steam 빌드 27277371 · TFC판 1.2.6**
+
+TFC Installer 2.5.6.0을 사용하세요. `run-tfc.bat`에서 5번을 선택해 새 폴더를 준비하고 그 폴더를 TFC에 설치한 뒤, 준비 폴더의 `run-tfc.bat`에서 1번을 선택하세요. 다른 모드를 설치할 때도 매번 새로 준비하세요. [검증 범위와 업데이트 안내](BUILD-27277371-VALIDATION.md)
+
 > Steam build 25767944 RC: [validation and limitations](BUILD-25767944-VALIDATION.md). File/engine tests completed; new-build live gameplay pending. / 새 빌드 파일·처리 엔진 검증 완료, 실게임 검증 전.
 
 
@@ -13,9 +19,9 @@
 
 일반 텐고쿠 시작층을 51·101·201·301층 중 선택합니다.
 
-이 배포물은 **TFC 전용판 tfc-v1.2.2-rc.1**입니다. 기존 독립 실행판은 별도 배포물이며 이 ZIP에 포함하지 않습니다.
-릴리스의 `*-tfc-v1.2.2-rc.1.zip` 첨부 파일을 받으세요. GitHub의 Source code ZIP은 전용 배포물이 아닙니다.
-Node.js 22.13 이상과 TFC Installer 2.5.6.0이 필요합니다. 대응 빌드: 25386710.
+이 배포물은 **TFC 전용판 tfc-v1.2.6**입니다. 기존 독립 실행판은 별도 배포물이며 이 ZIP에 포함하지 않습니다.
+릴리스의 `*-tfc-v1.2.6-windows.zip` 첨부 파일을 받으세요. GitHub의 Source code ZIP은 전용 배포물이 아닙니다.
+Node.js 22.13 이상과 TFC Installer 2.5.6.0이 필요합니다. Steam 빌드 27277371 기준입니다.
 게임을 종료하고 세이브를 별도로 백업하세요.
 기존 독립 실행판을 사용했다면 해당 도구로 먼저 제거하세요. 두 방식을 혼용하지 마세요.
 
@@ -28,7 +34,7 @@ Node.js 22.13 이상과 TFC Installer 2.5.6.0이 필요합니다. 대응 빌드:
 
 준비 후 게임 파일이나 다른 모드가 바뀌었다면 원본 폴더에서 5번으로 다시 준비하세요.
 원본 패치를 TFC에 바로 넣으면 외부 변경 보존 검사를 거치지 않습니다.
-이번 프리릴리스에 포함된 절차입니다. 파일·실제 처리 엔진 검증 완료 / GUI·실게임 재검증은 미완료입니다.
+빌드 27277371에서 네 TFC 모드를 함께 설치해 실게임 동작을 확인했습니다. 설치기 GUI의 전체 절차는 별도 확인이 필요합니다.
 
 `run-tfc.bat`은 게임 설치 폴더 또는 `BrgGame-Steam.exe` 경로를 물어봅니다.
 1번이 필요한 연결·보조 기능을 함께 처리하므로 별도로 해시 연결을 또 할 필요는 없습니다.
@@ -61,7 +67,7 @@ TFC의 **Uninstall all**로 전체 제거했다면, 수정된 네 TFC 도구 중
   설치 마무리는 다른 검증 대상 함수의 유실도 검사합니다.
 
 Nico가 지원하지 않는 워프 맵 테이블 추가는 TFC로 설치해야 합니다.
-파일 복사본에서 실제 Nico·TFC 엔진으로 검증했으며 GUI·실게임 재검증은 남아 있습니다.
+외부 모드 관리자와의 호환성은 설치한 모드 조합에 따라 달라질 수 있습니다.
 
 `run-tfc.bat → 3번`: 연결 상태 확인.
 `run-tfc.bat → 4번 고급 메뉴`: 다른 TFC 패치 변경 후 연결 갱신·이전 EXE/DB 설정 복원·중단 작업 복구.

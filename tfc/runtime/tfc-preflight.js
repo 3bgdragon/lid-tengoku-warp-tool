@@ -25,7 +25,7 @@ function prepare(game,mod,source=path.resolve(__dirname,'..'),outputRoot=path.jo
   const rows=owned.objects(data,mod,file).rows;let patch=fs.readFileSync(path.join(cooked,name));
   if(!owned.catalog.patches.some(p=>p.mod===mod&&p.sha256===sha(patch)))throw Error('Unreviewed/damaged TFC patch template');
   const currentPackage=fs.readFileSync(path.join(game,'BrgGame/CookedPCConsole/BrgGame.upk'));
-  const templateBuild=currentPackage.readUInt32LE(0x21)===173716?'27024553':currentPackage.readUInt32LE(0x21)===173769?'26639365':currentPackage.readUInt32LE(0x21)===173715?'25923506':null;
+  const templateBuild=currentPackage.readUInt32LE(0x21)===173723?'27277371':currentPackage.readUInt32LE(0x21)===173716?'27024553':currentPackage.readUInt32LE(0x21)===173769?'26639365':currentPackage.readUInt32LE(0x21)===173715?'25923506':null;
   if(templateBuild){
    if(file==='Heaven_A01_ST_COL.upk'){
     // The reviewed map patch carries the object table. Refuse unrelated map
@@ -65,10 +65,10 @@ function prepare(game,mod,source=path.resolve(__dirname,'..'),outputRoot=path.jo
   for(const other of Object.keys(repos)){
    if(other===mod||!owned.catalog.objects.some(p=>p.mod===other&&p.file===file))continue;
    const existing=owned.objects(data,other,file).rows;
-   if(other==='vending'&&existing.some(row=>row.index===91836&&row.state==='off'&&!row.bytes.equals(row.variants[0].off))&&existing.some(row=>row.state!=='off'))throw Error('Existing vending preset is partial/conflicting; foreign UI edits cannot hide a damaged installed bridge / 설치된 자판기 패치의 부분 손상은 허용하지 않습니다');
+   if(other==='vending'&&existing.some(row=>owned.isLegacyTick(row.variants)&&row.state==='off'&&!row.bytes.equals(row.variants[0].off))&&existing.some(row=>row.state!=='off'))throw Error('Existing vending preset is partial/conflicting; foreign UI edits cannot hide a damaged installed bridge / 설치된 자판기 패치의 부분 손상은 허용하지 않습니다');
    for(const row of existing){
     if(row.state===null)throw Error('Existing mod has conflicting instructions: '+other+'/'+row.index);
-    if(other==='vending'&&row.index===91836&&row.state==='off'&&!row.bytes.equals(row.variants[0].off))preservedFunctions.push({file,index:row.index,name:'BrgUIMenu_SkillExchange.Tick'});
+    if(other==='vending'&&owned.isLegacyTick(row.variants)&&row.state==='off'&&!row.bytes.equals(row.variants[0].off))preservedFunctions.push({file,index:row.index,name:'BrgUIMenu_SkillExchange.Tick'});
     proof.push({mod:other,file,index:row.index,expected:row.bytes.toString('base64'),hash:sha(row.bytes)});
    }
   }

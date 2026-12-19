@@ -1,4 +1,4 @@
-# TFC companion — 1.2.0-rc.2
+# TFC companion
 
 Requires Node.js 22.13+. Normal companion operations never rewrite UPKs or saves.
 The separately confirmed Advanced → 5 interoperability repair only relocates
