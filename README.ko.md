@@ -1,6 +1,12 @@
 # LET IT DIE 일반 텐고쿠 시작층 선택 도구
 
-Steam 빌드 27024553 대응 릴리스입니다. 파일 검증과 적용 방법은 [빌드 27024553 문서](BUILD-27024553-VALIDATION.md)를 확인하세요. [Windows ZIP](https://github.com/3bgdragon/lid-tengoku-warp-tool/releases/tag/v1.5.7)
+[일반판 1.5.8 Windows ZIP 다운로드](https://github.com/3bgdragon/lid-tengoku-warp-tool/releases/download/v1.5.8/lid-tengoku-warp-tool-v1.5.8-windows.zip)
+
+**Steam 빌드 27277371 · 일반판 1.5.8**
+
+압축을 푼 뒤 `run.bat`을 실행하세요. 일반판과 TFC판을 한 설치에 섞지 마세요. [검증 범위와 업데이트 안내](BUILD-27277371-VALIDATION.md)
+
+> 이전 빌드 27024553의 [검증 내역](BUILD-27024553-VALIDATION.md).
 
 > 대응 후보 1.5.6-rc.1: LET IT DIE 5.0.6.0 / Steam 빌드 26639365. 순정 데스로이드 분해 처리를 보존합니다. [검증 범위·주의 사항](BUILD-26639365-VALIDATION.md). 새 빌드 실게임 동작은 별도 확인이 필요하며 일반판·TFC판은 구분해서 사용하세요.
 
@@ -27,7 +33,7 @@ TFC판은 일반판과 별도입니다. 새 빌드용 준비 폴더를 다시 �
 Nico·TFC의 실제 처리 엔진과 파일 복사본으로 검증했습니다. 이번 변경의 GUI·실게임 재검증은 미완료입니다.
 기존판과 TFC판은 별도 ZIP이며 혼용하지 마세요. [검증 범위와 한계](COMPATIBILITY-VALIDATION.md).
 
-TFC 전용판은 [별도 릴리스](https://github.com/3bgdragon/lid-tengoku-warp-tool/releases/tag/tfc-v1.2.4-rc.1)로 받으세요. 저장소의 tfc/ 폴더는 독립형 ZIP에 포함하지 않습니다. 두 설치 방식을 혼용하지 마세요.
+TFC 전용판은 [별도 릴리스](https://github.com/3bgdragon/lid-tengoku-warp-tool/releases)로 받으세요. 저장소의 tfc/ 폴더는 독립형 ZIP에 포함하지 않습니다. 두 설치 방식을 혼용하지 마세요.
 
 ## UPK 편집기 호환 배치 — 시험 기능
 

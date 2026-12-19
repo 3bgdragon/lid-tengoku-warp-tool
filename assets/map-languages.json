@@ -98,5 +98,13 @@
         "bytes": "a62407004d030000"
       }
     ]
+  },
+  {
+    "compact": true,
+    "koreanSha1": "CA60AB6C707385A0E0CDB966F1EE56D751F1764D",
+    "englishSha1": "7847F15DFE20D0D5E8E1D9609CAA0E3D30E71DA2",
+    "koreanSize": 468956,
+    "englishSize": 468921,
+    "restore": []
   }
 ]

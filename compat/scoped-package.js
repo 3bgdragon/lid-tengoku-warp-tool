@@ -56,6 +56,7 @@ function reader(data){
  return {table,headerLength,chunk,dirty,read:(a,n)=>range(a,n),write:(a,b)=>range(a,b.length,b)};
 }
 function inspect(source,plan){
+ if(source.readUInt32LE(0x21)===173723)plan=require('../assets/scoped-warp-27277371.json');
  if(source.readUInt32LE(0x21)===173716)plan=require('../assets/scoped-warp-27024553.json');
  if(source.readUInt32LE(0x21)===173769)plan=require('../assets/scoped-warp-26639365.json');
  if(source.readUInt32LE(0x21)===173715)plan=require('../assets/scoped-warp-25923506.json');
@@ -84,6 +85,7 @@ function inspect(source,plan){
  return {enabled:objects[0].enabled,objects,r};
 }
 function set(source,enable,plan){
+ if(source.readUInt32LE(0x21)===173723)plan=require('../assets/scoped-warp-27277371.json');
  if(source.readUInt32LE(0x21)===173716)plan=require('../assets/scoped-warp-27024553.json');
  if(source.readUInt32LE(0x21)===173769)plan=require('../assets/scoped-warp-26639365.json');
  if(source.readUInt32LE(0x21)===173715)plan=require('../assets/scoped-warp-25923506.json');

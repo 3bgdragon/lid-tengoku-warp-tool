@@ -1,7 +1,7 @@
 {
   "name": "lid-tengoku-warp-tool",
-  "version": "1.5.7",
-  "description": "LET IT DIE 5.0.1.0 offline standard Tengoku start-floor selector patch and restore tool",
+  "version": "1.5.8",
+  "description": "LET IT DIE offline standard Tengoku start-floor selector patch and restore tool",
   "license": "MIT",
   "private": false,
   "engines": {

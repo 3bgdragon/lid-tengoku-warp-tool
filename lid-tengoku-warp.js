@@ -226,7 +226,7 @@ function identifyBrgGame(filePath) {
       return { hash, size, profileName: `${name} + M2G 나이프`, enabled: knife.baseSha1 === original.patchedSha1, profile };
     }
   }
-  if ([scopedWarpPlan.build, '25767944', '25923506', '26639365', '27024553'].includes(manifest.steamBuildId)) {
+  if ([scopedWarpPlan.build, '25767944', '25923506', '26639365', '27024553', '27277371'].includes(manifest.steamBuildId)) {
     try {
       const state = scopedPackage.inspect(fs.readFileSync(filePath), scopedWarpPlan);
       return { hash, size, profileName: t('워프 구간 검증 · 외부 변경 보존', 'Validated warp objects · foreign edits preserved'),
@@ -367,7 +367,7 @@ function readStatus(gameDirectory) {
 
 function selectBuild(gameDirectory) {
   manifest = JSON.parse(fs.readFileSync(path.join(ASSET_DIRECTORY, 'manifest.json'), 'utf8'));
-  for (const build of ['27024553', '26639365', '25923506', '25767944', '25386710', '25244463', '25136512']) {
+  for (const build of ['27277371', '27024553', '26639365', '25923506', '25767944', '25386710', '25244463', '25136512']) {
     const candidatePath = path.join(ASSET_DIRECTORY, `manifest-${build}.json`);
     if (!fs.existsSync(candidatePath)) continue;
     const candidate = JSON.parse(fs.readFileSync(candidatePath, 'utf8'));
@@ -608,7 +608,9 @@ function exactScopedRemovalSource(gameDirectory, current) {
   for (const directory of listBackups(gameDirectory).slice(0, 16)) {
     try {
       const record = JSON.parse(fs.readFileSync(path.join(directory, 'backup.json'), 'utf8'));
-      if (record.reason !== 'enable-selector' || record.steamBuildId !== scopedWarpPlan.build ||
+      // scopedWarpPlan is the fallback plan. The active map identifies the build.
+      if (record.format !== 1 || record.reason !== 'enable-selector' ||
+          !manifest.steamBuildId || record.steamBuildId !== manifest.steamBuildId ||
           path.resolve(record.gameDirectory) !== path.resolve(gameDirectory) ||
           record.files?.brgGame?.name !== 'BrgGame.upk') continue;
       const file = path.join(directory, 'BrgGame.upk');
@@ -701,7 +703,7 @@ function setPatchState(gameDirectory, enable, experimental = false) {
       'heaven_a01_st_col.upk': targetMapHash,
       'brgstart_pl.upk': targetBrgStartHash,
     }, temps.executable, enable);
-    if(['25386710','25767944','25923506','26639365', '27024553'].includes(manifest.steamBuildId)){
+    if(['25386710','25767944','25923506','26639365', '27024553', '27277371'].includes(manifest.steamBuildId)){
       const before=fs.readFileSync(status.paths.brgGame),after=fs.readFileSync(temps.brgGame);
       ownedFunctions.verifyTransition(before,after,'warp','BrgGame.upk');
       ownedFunctions.verifyOthers(before,after,'warp','BrgGame.upk');

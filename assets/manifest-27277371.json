@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "gameVersion": "Steam build 27277371",
+  "releaseStatus": "static-verified-awaiting-gameplay",
+  "brgGame": {
+    "relativePath": "BrgGame/CookedPCConsole/BrgGame.upk",
+    "profiles": {}
+  },
+  "heavenEntry": {
+    "relativePath": "BrgGame/CookedPCConsole/Heaven_A01_ST_COL.upk",
+    "baseSha1": "89B9B3F0D1D181A228E497684F8CFA7AA2D41902",
+    "patchedSha1": "CA60AB6C707385A0E0CDB966F1EE56D751F1764D",
+    "baseSize": 462123,
+    "patchedSize": 468956,
+    "enablePatch": "27277371-heaven-enable.lidbin",
+    "disablePatch": "27277371-heaven-disable.lidbin"
+  },
+  "brgStart": {
+    "relativePath": "BrgGame/CookedPCConsole/BrgStart_PL.upk",
+    "baseSha1": "20B276D8099757C6CBBD40C312A7D8E078B719C9",
+    "patchedSha1": "20B276D8099757C6CBBD40C312A7D8E078B719C9",
+    "baseSize": 1082625,
+    "patchedSize": 1082625,
+    "enablePatch": "27277371-brgstart-enable.lidbin",
+    "disablePatch": "27277371-brgstart-disable.lidbin"
+  },
+  "executable": {
+    "relativePath": "Binaries/Win64/BrgGame-Steam.exe",
+    "manifestEntries": {
+      "brggame.upk": 2,
+      "heaven_a01_st_col.upk": 1,
+      "brgstart_pl.upk": 2
+    },
+    "native": {
+      "baseSha1": "4BC275DC5A3B8B67703190803B02E9B538434D6B",
+      "patchedSha1": "376E2C4B283A4D084CCE51E61E108239EA34856F",
+      "baseSize": 44858368,
+      "patchedSize": 44862464,
+      "enablePatch": "27277371-native-enable.lidbin",
+      "disablePatch": "27277371-native-disable.lidbin",
+      "sectionRva": 268537856,
+      "flagRva": 268537856,
+      "floorRva": 268538880,
+      "pendingRva": 268540928,
+      "flagSize": 353,
+      "floorSize": 515,
+      "profile": "native-sites-27277371.json"
+    },
+    "nativeVariants": {},
+    "normalizedExtraEntries": {
+      "as_ch_main_male_common_sf.upk": 1
+    }
+  },
+  "starts": [
+    51,
+    101,
+    201,
+    301
+  ],
+  "steamBuildId": "27277371"
+}

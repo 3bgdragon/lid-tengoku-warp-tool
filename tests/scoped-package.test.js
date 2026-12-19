@@ -46,3 +46,41 @@ test('published plan contains only the two BrgGame warp exports',()=>{
  assert.deepEqual(plan.objects.map(o=>o.index),[71346,82802]);
  for(const o of plan.objects){assert.equal(o.off.size,o.on.size);for(const s of [o.off,o.on])assert.equal(scoped.sha(Buffer.from(s.base64,'base64')),s.sha256);}
 });
+
+test('exact removal uses the active build and refuses other installations or later edits', t => {
+  const fs = require('node:fs'), path = require('node:path'), os = require('node:os'), vm = require('node:vm');
+  const root = path.resolve(__dirname, '..'), script = path.join(root, 'lid-tengoku-warp.js');
+  const load = require('node:module').createRequire(script);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'warp-restore-'));
+  const game = path.join(dir, 'game'), backup = path.join(dir, 'backup');
+  fs.mkdirSync(backup);
+  t.after(() => {
+    assert.equal(path.dirname(dir), path.resolve(os.tmpdir()));
+    assert.ok(path.basename(dir).startsWith('warp-restore-'));
+    fs.rmSync(dir, {recursive: true, force: true});
+  });
+  const {source, plan} = fixture();
+  const fallback = './assets/scoped-warp-25386710.json';
+  const context = vm.createContext({
+    require: id => id === fallback ? {...plan, build: load(fallback).build} : load(id),
+    __dirname: root, Buffer, process: {env: {LID_TENGOKU_BACKUP_DIR: dir}}, console
+  });
+  vm.runInContext(fs.readFileSync(script, 'utf8').split('\nmain().catch')[0] +
+    "\nmanifest=require('./assets/manifest-27277371.json');globalThis.recover=exactScopedRemovalSource;", context);
+  const enabled = scoped.set(source, true, plan);
+  const brgGame = {name: 'BrgGame.upk', size: source.length, sha1: require('../map-language').sha(source)};
+  const record = {format: 1, reason: 'enable-selector', steamBuildId: '27277371', gameDirectory: game, files: {brgGame}};
+  fs.writeFileSync(path.join(backup, brgGame.name), source);
+  const recover = (changes, current = enabled) => {
+    fs.writeFileSync(path.join(backup, 'backup.json'), JSON.stringify({...record, ...changes}));
+    return context.recover(game, current);
+  };
+  assert.deepEqual(recover({}), source);
+  assert.equal(recover({steamBuildId: '25386710'}), null);
+  assert.equal(recover({gameDirectory: dir}), null);
+  assert.equal(recover({format: 2}), null);
+  assert.equal(recover({reason: 'manual'}), null);
+  assert.equal(recover({files: {brgGame: {...brgGame, sha1: '0'.repeat(40)}}}), null);
+  const later = Buffer.from(enabled); later[later.length - 1] ^= 1;
+  assert.equal(recover({}, later), null);
+});
